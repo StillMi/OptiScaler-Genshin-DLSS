@@ -20,6 +20,14 @@
 > - 仅适用于 NVIDIA RTX 显卡；需要 FSR4 时把 `Dx11Upscaler` 改回 `ffx_12` 即可。
 > - 本修改版仅调整 ini 配置并附带 NVIDIA DLSS 运行时，未改动上游二进制；上游其余功能（FSR4 / FSR-FG / XeFG / AntiLag2 / HW Flip Meter / FPS 解锁）与发布包一致。
 > - 上游代码以 GPL-3.0-or-later 发布，对应源码见 [BLExplorer/OptiScaler-GenshinPort](https://github.com/BLExplorer/OptiScaler-GenshinPort)。
+>
+> **界面汉化（简体中文）**
+>
+> - 使用 [Lxg6/OptiScaler-zh_CN](https://github.com/Lxg6/OptiScaler-zh_CN) 的汉化字典与 `zhkit` 注入工具链，对上游 20261217_1840 源码注入简体中文界面文本后重新编译（并补译了 80 条新增/原神专用文案）。**感谢 Lxg6 的汉化工作！**
+> - 菜单、按钮、提示与状态文本均为中文；中文使用系统自带字体（微软雅黑 `msyh.ttc`，缺失时回退宋体 `simsun.ttc`）。
+> - `OptiScaler.ini` 的注释也一并汉化（配置键名与取值不变，`Dx11Upscaler = dlss` 保留）。
+> - 重新编译的 `OptiScaler.dll`（版本 `10.0.0-dev (20261218_143548)`，MD5 `11752FBD56F9D44CAB50CFC4922B8983`）按上游 `build_sign_deploy.py` 的方式重签（同主体自签名证书、SHA256、无时间戳），供原神以 `dbghelp.dll` 方式注入。
+> - 汉化构建细节见 [`docs/汉化说明.md`](docs/汉化说明.md)。
 
 ---
 
